@@ -1,14 +1,20 @@
 /**
  * Header Component
  * 
- * Fixed navigation with BlueAlly logo and CTA button.
- * Uses glass morphism effect for premium feel.
+ * BlueAlly Brand Guidelines:
+ * - Uses official BlueAlly logo
+ * - DM Sans typography
+ * - Brand colors: Navy Dark, Bright Blue
+ * - Includes day/night mode toggle
+ * - Fully responsive with mobile menu
  */
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "@/contexts/ThemeContext";
 
 const navLinks = [
   { label: "The Challenge", href: "#crisis" },
@@ -20,6 +26,8 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,34 +45,47 @@ export default function Header() {
     setIsMobileMenuOpen(false);
   };
 
+  // Close mobile menu on resize to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 theme-transition ${
         isScrolled
-          ? "glass py-3"
-          : "bg-transparent py-5"
-      }`}
+          ? isDark 
+            ? "bg-background/95 backdrop-blur-md border-b border-border shadow-lg" 
+            : "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
+          : "bg-transparent"
+      } ${isScrolled ? "py-2 sm:py-3" : "py-3 sm:py-5"}`}
     >
       <div className="container flex items-center justify-between">
-        {/* Logo */}
-        <a href="/" className="flex items-center gap-3 group">
+        {/* Logo - switches based on theme */}
+        <a href="/" className="flex items-center gap-3 group flex-shrink-0">
           <img
-            src="/images/blueally-logo-light.png"
+            src={isDark ? "/images/blueally-logo-light.png" : "/images/blueally-logo-dark.png"}
             alt="BlueAlly"
-            className="h-8 md:h-10 w-auto"
+            className="h-7 sm:h-8 md:h-10 w-auto transition-opacity duration-300"
           />
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navLinks.map((link) => (
             <button
               key={link.href}
               onClick={() => scrollToSection(link.href)}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative group whitespace-nowrap"
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
@@ -72,24 +93,31 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <Button
-            onClick={() => scrollToSection("#cta")}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-6 glow-cyan"
-          >
-            Schedule Workshop
-          </Button>
-        </div>
+        {/* Right Side: Theme Toggle + CTA */}
+        <div className="flex items-center gap-2 sm:gap-4">
+          {/* Theme Toggle - Always visible */}
+          <ThemeToggle />
+          
+          {/* CTA Button - Hidden on mobile, shown in mobile menu */}
+          <div className="hidden md:block">
+            <Button
+              onClick={() => scrollToSection("#cta")}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-4 lg:px-6 text-sm"
+            >
+              Schedule Workshop
+            </Button>
+          </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2 text-foreground"
-          aria-label="Toggle menu"
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden p-2 text-foreground hover:bg-secondary rounded-lg transition-colors"
+            aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -100,24 +128,33 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden glass border-t border-border"
+            className="lg:hidden bg-background/98 backdrop-blur-md border-t border-border"
           >
-            <nav className="container py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <button
+            <nav className="container py-4 sm:py-6 flex flex-col gap-2 sm:gap-4">
+              {navLinks.map((link, index) => (
+                <motion.button
                   key={link.href}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-left text-base font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+                  className="text-left text-base font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors py-3 px-4 rounded-lg"
                 >
                   {link.label}
-                </button>
+                </motion.button>
               ))}
-              <Button
-                onClick={() => scrollToSection("#cta")}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold mt-4 w-full"
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
               >
-                Schedule Workshop
-              </Button>
+                <Button
+                  onClick={() => scrollToSection("#cta")}
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold mt-2 w-full py-6 text-base"
+                >
+                  Schedule Workshop
+                </Button>
+              </motion.div>
             </nav>
           </motion.div>
         )}

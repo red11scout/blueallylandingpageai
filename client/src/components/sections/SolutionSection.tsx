@@ -1,8 +1,12 @@
 /**
  * Solution Section
  * 
- * Presents BlueAlly's unique value proposition and how it solves
- * each of the 5 pitfalls.
+ * BlueAlly Brand Guidelines:
+ * - Navy Dark/Black backgrounds in dark mode
+ * - White/Light backgrounds in light mode
+ * - Bright Blue (#02a2fd) for primary highlights
+ * - Green (#36bf78) for success/solution indicators
+ * - DM Sans typography
  */
 
 import { motion } from "framer-motion";
@@ -17,6 +21,7 @@ import {
   Handshake,
   ArrowRight
 } from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
 
 const solutions = [
   {
@@ -54,68 +59,90 @@ const solutions = [
 export default function SolutionSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
-    <section id="solution" className="py-24 md:py-32 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-dark/30 via-background to-background" />
-      
-      <div className="container relative z-10" ref={ref}>
+    <section 
+      id="solution" 
+      className={`py-16 sm:py-24 md:py-32 relative overflow-hidden theme-transition ${
+        isDark 
+          ? "bg-gradient-to-b from-[#001278]/20 via-[#040822] to-[#040822]" 
+          : "bg-gradient-to-b from-[#cde5f1]/20 via-white to-white"
+      }`}
+    >
+      <div className="container relative z-10 px-4 sm:px-6" ref={ref}>
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
         >
-          <span className="text-sm font-semibold text-accent uppercase tracking-wider mb-4 block">
+          <span className={`text-xs sm:text-sm font-semibold uppercase tracking-wider mb-3 sm:mb-4 block ${
+            isDark ? "text-[#36bf78]" : "text-[#001278]"
+          }`}>
             The BlueAlly Difference
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+          <h2 className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 ${
+            isDark ? "text-white" : "text-[#040822]"
+          }`}>
             We Don't Sell AI Tools.
             <br />
-            <span className="text-accent text-glow-teal">We Sell the Roadmap.</span>
+            <span className="text-[#36bf78]">We Sell the Roadmap.</span>
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className={`text-base sm:text-lg leading-relaxed px-2 ${
+            isDark ? "text-white/70" : "text-[#040822]/70"
+          }`}>
             Transforming abstract possibilities into execution-ready strategy. 
             Our AI Use Case Workshop addresses every pitfall before you write a single line of code.
           </p>
         </motion.div>
 
         {/* Solutions Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-16">
           {solutions.map((item, index) => (
             <motion.div
               key={item.solution}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`solution-card ${index === 4 ? 'lg:col-span-1 lg:col-start-2' : ''}`}
+              className={`p-4 sm:p-6 rounded-xl sm:rounded-2xl border transition-all duration-300 hover:scale-[1.02] ${
+                isDark 
+                  ? "bg-white/5 border-white/10 hover:border-[#36bf78]/30" 
+                  : "bg-white border-gray-200 shadow-sm hover:shadow-md hover:border-[#36bf78]/30"
+              } ${index === 4 ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2' : ''}`}
             >
               {/* Pitfall to Solution */}
-              <div className="flex items-center gap-2 mb-4 text-sm">
-                <span className="text-destructive/70 line-through">{item.pitfall}</span>
-                <ArrowRight className="w-4 h-4 text-muted-foreground" />
-                <span className="text-accent font-semibold">{item.solution}</span>
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4 text-xs sm:text-sm">
+                <span className="text-red-500/70 line-through">{item.pitfall}</span>
+                <ArrowRight className={`w-3 h-3 sm:w-4 sm:h-4 ${isDark ? "text-white/40" : "text-[#040822]/40"}`} />
+                <span className="text-[#36bf78] font-semibold">{item.solution}</span>
               </div>
 
               {/* Icon */}
-              <div className="p-3 rounded-xl bg-accent/10 inline-flex mb-4">
-                <item.icon className="w-6 h-6 text-accent" />
+              <div className="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-[#36bf78]/10 inline-flex mb-3 sm:mb-4">
+                <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#36bf78]" />
               </div>
 
               {/* Content */}
-              <h3 className="text-xl font-bold text-foreground mb-3">
+              <h3 className={`text-lg sm:text-xl font-bold mb-2 sm:mb-3 ${
+                isDark ? "text-white" : "text-[#040822]"
+              }`}>
                 {item.solution}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className={`text-xs sm:text-sm leading-relaxed ${
+                isDark ? "text-white/60" : "text-[#040822]/60"
+              }`}>
                 {item.description}
               </p>
 
               {/* Check indicator */}
-              <div className="mt-4 pt-4 border-t border-border flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent" />
-                <span className="text-xs text-accent font-medium">Solved by BlueAlly</span>
+              <div className={`mt-3 sm:mt-4 pt-3 sm:pt-4 border-t flex items-center gap-2 ${
+                isDark ? "border-white/10" : "border-gray-200"
+              }`}>
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#36bf78]" />
+                <span className="text-[10px] sm:text-xs text-[#36bf78] font-medium">Solved by BlueAlly</span>
               </div>
             </motion.div>
           ))}
@@ -126,15 +153,22 @@ export default function SolutionSection() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="relative rounded-2xl overflow-hidden p-8 md:p-12 glass text-center"
+          className={`relative rounded-xl sm:rounded-2xl overflow-hidden p-6 sm:p-8 md:p-12 text-center ${
+            isDark 
+              ? "bg-white/5 backdrop-blur-sm border border-white/10" 
+              : "bg-gradient-to-r from-[#001278]/5 via-[#02a2fd]/5 to-[#001278]/5 border border-[#001278]/10"
+          }`}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5" />
           <div className="relative z-10">
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">
+            <h3 className={`text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 ${
+              isDark ? "text-white" : "text-[#040822]"
+            }`}>
               Define the Strategy. Validate the ROI. Build the Roadmap.
             </h3>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Our proprietary <span className="text-primary font-semibold">AI Use Case Workshop</span> is 
+            <p className={`text-sm sm:text-lg max-w-2xl mx-auto ${
+              isDark ? "text-white/70" : "text-[#040822]/70"
+            }`}>
+              Our proprietary <span className="text-[#02a2fd] font-semibold">AI Use Case Workshop</span> is 
               the first step to transforming your AI ambitions into measurable business outcomes.
             </p>
           </div>

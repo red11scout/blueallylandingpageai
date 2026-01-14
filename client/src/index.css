@@ -3,17 +3,24 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* 
- * DESIGN PHILOSOPHY: "The Data Constellation" - Cosmic Minimalism
+/*
+ * BlueAlly Brand Guidelines - Design System
  * 
- * - Deep space navy backgrounds with luminescent data visualizations
- * - Electric cyan and teal accents for key statistics and CTAs
- * - Asymmetric layouts with scroll-triggered storytelling
- * - Space Grotesk + Inter typography for modern, authoritative feel
- * - Glowing orbs, particle effects, and neural network-style connecting lines
+ * Primary Colors:
+ * - Navy Dark: #001278 (primary brand)
+ * - Navy Black: #040822 (dark backgrounds)
+ * - Bright Blue: #02a2fd (accent/highlights)
+ * 
+ * Secondary Colors:
+ * - Green: #36bf78 (secondary accent)
+ * - Light Blue: #cde5f1 (light accent)
+ * - White: #ffffff
+ * 
+ * Typography: DM Sans (Light, Regular, Medium, Bold)
  */
 
 @theme inline {
+  --font-sans: "DM Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -52,83 +59,115 @@
   --color-sidebar-ring: var(--sidebar-ring);
   
   /* BlueAlly Brand Colors */
-  --color-navy: oklch(0.15 0.03 250);
-  --color-navy-light: oklch(0.20 0.03 250);
-  --color-navy-dark: oklch(0.10 0.02 250);
-  --color-cyan: oklch(0.75 0.15 195);
-  --color-cyan-bright: oklch(0.80 0.18 195);
-  --color-teal: oklch(0.70 0.14 170);
-  --color-teal-bright: oklch(0.75 0.16 170);
-  
-  /* Custom font families */
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --color-navy-dark: oklch(0.25 0.12 264);
+  --color-navy-black: oklch(0.12 0.03 264);
+  --color-bright-blue: oklch(0.70 0.18 230);
+  --color-green: oklch(0.70 0.16 155);
+  --color-light-blue: oklch(0.90 0.03 230);
 }
 
+/* Light Mode (Day Mode) - White/Light backgrounds with Navy text */
 :root {
   --radius: 0.5rem;
   
-  /* Dark theme by default for cosmic minimalism */
-  --background: oklch(0.12 0.02 250);
-  --foreground: oklch(0.95 0.01 250);
-  --card: oklch(0.16 0.025 250);
-  --card-foreground: oklch(0.95 0.01 250);
-  --popover: oklch(0.16 0.025 250);
-  --popover-foreground: oklch(0.95 0.01 250);
+  /* BlueAlly Light Theme */
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.12 0.03 264);
   
-  /* Primary: Electric Cyan */
-  --primary: oklch(0.75 0.15 195);
-  --primary-foreground: oklch(0.12 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.03 264);
   
-  /* Secondary: Soft Navy */
-  --secondary: oklch(0.22 0.03 250);
-  --secondary-foreground: oklch(0.90 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.03 264);
   
-  /* Muted */
-  --muted: oklch(0.25 0.02 250);
-  --muted-foreground: oklch(0.65 0.02 250);
+  /* Primary: Navy Dark #001278 */
+  --primary: oklch(0.25 0.12 264);
+  --primary-foreground: oklch(1 0 0);
   
-  /* Accent: Teal */
-  --accent: oklch(0.70 0.14 170);
-  --accent-foreground: oklch(0.12 0.02 250);
+  /* Secondary: Light Blue #cde5f1 */
+  --secondary: oklch(0.94 0.02 230);
+  --secondary-foreground: oklch(0.25 0.12 264);
   
-  /* Destructive: Coral */
+  --muted: oklch(0.96 0.01 264);
+  --muted-foreground: oklch(0.45 0.05 264);
+  
+  /* Accent: Bright Blue #02a2fd */
+  --accent: oklch(0.70 0.18 230);
+  --accent-foreground: oklch(1 0 0);
+  
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --border: oklch(0.90 0.02 264);
+  --input: oklch(0.90 0.02 264);
+  --ring: oklch(0.70 0.18 230);
+  
+  /* Charts using BlueAlly palette */
+  --chart-1: oklch(0.25 0.12 264);
+  --chart-2: oklch(0.70 0.18 230);
+  --chart-3: oklch(0.70 0.16 155);
+  --chart-4: oklch(0.90 0.03 230);
+  --chart-5: oklch(0.12 0.03 264);
+  
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.12 0.03 264);
+  --sidebar-primary: oklch(0.25 0.12 264);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.02 230);
+  --sidebar-accent-foreground: oklch(0.12 0.03 264);
+  --sidebar-border: oklch(0.90 0.02 264);
+  --sidebar-ring: oklch(0.70 0.18 230);
+}
+
+/* Dark Mode (Night Mode) - Navy/Dark backgrounds with Light text */
+.dark {
+  /* BlueAlly Dark Theme */
+  --background: oklch(0.12 0.03 264);
+  --foreground: oklch(0.95 0.01 264);
+  
+  --card: oklch(0.18 0.04 264);
+  --card-foreground: oklch(0.95 0.01 264);
+  
+  --popover: oklch(0.18 0.04 264);
+  --popover-foreground: oklch(0.95 0.01 264);
+  
+  /* Primary: Bright Blue #02a2fd */
+  --primary: oklch(0.70 0.18 230);
+  --primary-foreground: oklch(0.12 0.03 264);
+  
+  /* Secondary: Navy Dark #001278 */
+  --secondary: oklch(0.22 0.08 264);
+  --secondary-foreground: oklch(0.90 0.03 230);
+  
+  --muted: oklch(0.20 0.04 264);
+  --muted-foreground: oklch(0.70 0.03 264);
+  
+  /* Accent: Green #36bf78 */
+  --accent: oklch(0.70 0.16 155);
+  --accent-foreground: oklch(0.12 0.03 264);
+  
   --destructive: oklch(0.65 0.20 25);
   --destructive-foreground: oklch(0.98 0 0);
   
-  /* Borders and inputs */
-  --border: oklch(0.30 0.02 250);
-  --input: oklch(0.25 0.02 250);
-  --ring: oklch(0.75 0.15 195);
+  --border: oklch(0.28 0.05 264);
+  --input: oklch(0.25 0.04 264);
+  --ring: oklch(0.70 0.18 230);
   
-  /* Charts */
-  --chart-1: oklch(0.75 0.15 195);
-  --chart-2: oklch(0.70 0.14 170);
-  --chart-3: oklch(0.65 0.12 220);
-  --chart-4: oklch(0.60 0.10 250);
-  --chart-5: oklch(0.55 0.08 280);
+  /* Charts using BlueAlly palette */
+  --chart-1: oklch(0.70 0.18 230);
+  --chart-2: oklch(0.70 0.16 155);
+  --chart-3: oklch(0.90 0.03 230);
+  --chart-4: oklch(0.25 0.12 264);
+  --chart-5: oklch(0.50 0.10 264);
   
-  /* Sidebar */
-  --sidebar: oklch(0.14 0.025 250);
-  --sidebar-foreground: oklch(0.90 0.01 250);
-  --sidebar-primary: oklch(0.75 0.15 195);
-  --sidebar-primary-foreground: oklch(0.12 0.02 250);
-  --sidebar-accent: oklch(0.22 0.03 250);
-  --sidebar-accent-foreground: oklch(0.90 0.01 250);
-  --sidebar-border: oklch(0.30 0.02 250);
-  --sidebar-ring: oklch(0.75 0.15 195);
-}
-
-/* Light theme variant (for sections that need it) */
-.light-section {
-  --background: oklch(0.98 0.005 250);
-  --foreground: oklch(0.15 0.02 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 250);
-  --muted: oklch(0.95 0.01 250);
-  --muted-foreground: oklch(0.45 0.02 250);
-  --border: oklch(0.90 0.01 250);
+  --sidebar: oklch(0.15 0.04 264);
+  --sidebar-foreground: oklch(0.95 0.01 264);
+  --sidebar-primary: oklch(0.70 0.18 230);
+  --sidebar-primary-foreground: oklch(0.12 0.03 264);
+  --sidebar-accent: oklch(0.22 0.06 264);
+  --sidebar-accent-foreground: oklch(0.95 0.01 264);
+  --sidebar-border: oklch(0.28 0.05 264);
+  --sidebar-ring: oklch(0.70 0.18 230);
 }
 
 @layer base {
@@ -136,15 +175,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: var(--font-body);
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    font-weight: 700;
-  }
-  code, pre, .font-mono {
-    font-family: var(--font-mono);
+    @apply bg-background text-foreground font-sans antialiased;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -156,6 +187,11 @@
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled) {
     @apply cursor-pointer;
+  }
+  
+  /* Typography hierarchy using DM Sans */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium tracking-tight;
   }
 }
 
@@ -188,125 +224,68 @@
     }
   }
   
-  @media (min-width: 1536px) {
-    .container {
-      max-width: 1440px;
-    }
+  /* BlueAlly Brand Utility Classes */
+  .bg-navy-dark {
+    background-color: #001278;
   }
   
-  /* Glow effects */
-  .glow-cyan {
-    box-shadow: 0 0 20px oklch(0.75 0.15 195 / 0.4),
-                0 0 40px oklch(0.75 0.15 195 / 0.2),
-                0 0 60px oklch(0.75 0.15 195 / 0.1);
+  .bg-navy-black {
+    background-color: #040822;
   }
   
-  .glow-teal {
-    box-shadow: 0 0 20px oklch(0.70 0.14 170 / 0.4),
-                0 0 40px oklch(0.70 0.14 170 / 0.2),
-                0 0 60px oklch(0.70 0.14 170 / 0.1);
+  .bg-bright-blue {
+    background-color: #02a2fd;
   }
   
-  .text-glow-cyan {
-    text-shadow: 0 0 10px oklch(0.75 0.15 195 / 0.6),
-                 0 0 20px oklch(0.75 0.15 195 / 0.4),
-                 0 0 30px oklch(0.75 0.15 195 / 0.2);
+  .bg-blueally-green {
+    background-color: #36bf78;
   }
   
-  .text-glow-teal {
-    text-shadow: 0 0 10px oklch(0.70 0.14 170 / 0.6),
-                 0 0 20px oklch(0.70 0.14 170 / 0.4),
-                 0 0 30px oklch(0.70 0.14 170 / 0.2);
+  .bg-light-blue {
+    background-color: #cde5f1;
   }
   
-  /* Gradient backgrounds */
-  .bg-gradient-radial {
-    background: radial-gradient(ellipse at center, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 70%);
+  .text-navy-dark {
+    color: #001278;
   }
   
-  .bg-gradient-cosmic {
-    background: 
-      radial-gradient(ellipse at 20% 30%, oklch(0.20 0.04 250) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 70%, oklch(0.18 0.03 195) 0%, transparent 40%),
-      oklch(0.12 0.02 250);
+  .text-navy-black {
+    color: #040822;
   }
   
-  /* Glass effect */
-  .glass {
-    background: oklch(0.20 0.02 250 / 0.6);
-    backdrop-filter: blur(12px);
-    border: 1px solid oklch(0.40 0.02 250 / 0.2);
+  .text-bright-blue {
+    color: #02a2fd;
   }
   
-  /* Stat card styling */
-  .stat-card {
-    background: linear-gradient(135deg, oklch(0.18 0.03 250) 0%, oklch(0.14 0.02 250) 100%);
-    border: 1px solid oklch(0.30 0.03 250 / 0.5);
-    border-radius: 1rem;
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
+  .text-blueally-green {
+    color: #36bf78;
   }
   
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, oklch(0.75 0.15 195 / 0.5), transparent);
+  .text-light-blue {
+    color: #cde5f1;
   }
   
-  /* Pitfall card styling */
-  .pitfall-card {
-    background: linear-gradient(180deg, oklch(0.16 0.025 250) 0%, oklch(0.13 0.02 250) 100%);
-    border: 1px solid oklch(0.25 0.02 250);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
+  .border-navy-dark {
+    border-color: #001278;
   }
   
-  .pitfall-card:hover {
-    border-color: oklch(0.65 0.20 25 / 0.5);
-    transform: translateY(-4px);
+  .border-bright-blue {
+    border-color: #02a2fd;
   }
   
-  /* Solution card styling */
-  .solution-card {
-    background: linear-gradient(180deg, oklch(0.16 0.025 250) 0%, oklch(0.13 0.02 250) 100%);
-    border: 1px solid oklch(0.25 0.02 250);
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
+  /* Gradient utilities */
+  .bg-gradient-blueally {
+    background: linear-gradient(135deg, #001278 0%, #040822 100%);
   }
   
-  .solution-card:hover {
-    border-color: oklch(0.70 0.14 170 / 0.5);
-    transform: translateY(-4px);
+  .bg-gradient-blueally-accent {
+    background: linear-gradient(135deg, #02a2fd 0%, #36bf78 100%);
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: oklch(0.12 0.02 250);
-}
-
-::-webkit-scrollbar-thumb {
-  background: oklch(0.30 0.02 250);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.40 0.02 250);
-}
-
-/* Selection color */
-::selection {
-  background: oklch(0.75 0.15 195 / 0.3);
-  color: oklch(0.98 0 0);
+@layer utilities {
+  /* Smooth theme transition */
+  .theme-transition {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
 }
