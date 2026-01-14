@@ -141,7 +141,7 @@ export default function CrisisSection() {
           }`}
         >
           <img
-            src="/images/data-unlock.png"
+            src="/images/data-transformation.png"
             alt="Transforming unstructured data into organized insights"
             className="w-full h-auto"
           />

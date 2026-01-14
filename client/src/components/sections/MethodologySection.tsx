@@ -128,7 +128,7 @@ export default function MethodologySection() {
           }`}
         >
           <img
-            src="/images/methodology-flow.png"
+            src="/images/methodology-steps.png"
             alt="7-step methodology visualization"
             className="w-full h-auto"
           />

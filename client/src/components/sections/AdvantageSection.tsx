@@ -93,7 +93,7 @@ export default function AdvantageSection() {
           }`}
         >
           <img
-            src="/images/partner-bridge.png"
+            src="/images/partnership-bridge.png"
             alt="BlueAlly bridges strategy and execution"
             className="w-full h-auto"
           />

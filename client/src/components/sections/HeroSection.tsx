@@ -35,7 +35,7 @@ export default function HeroSection() {
       {isDark && (
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/hero-constellation.png"
+            src="/images/hero-ai-network.png"
             alt=""
             className="w-full h-full object-cover opacity-50"
           />
