@@ -1,25 +1,42 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
-
 /**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+ * BlueAlly AI Landing Page
+ * 
+ * DESIGN PHILOSOPHY: "The Data Constellation" - Cosmic Minimalism
+ * - Deep space navy backgrounds with luminescent data visualizations
+ * - Electric cyan and teal accents for key statistics and CTAs
+ * - Asymmetric layouts with scroll-triggered storytelling
+ * - Space Grotesk + Inter typography for modern, authoritative feel
  */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
 
+import { motion } from "framer-motion";
+import Header from "@/components/Header";
+import HeroSection from "@/components/sections/HeroSection";
+import CrisisSection from "@/components/sections/CrisisSection";
+import PitfallsSection from "@/components/sections/PitfallsSection";
+import SolutionSection from "@/components/sections/SolutionSection";
+import MethodologySection from "@/components/sections/MethodologySection";
+import SuccessStoriesSection from "@/components/sections/SuccessStoriesSection";
+import AdvantageSection from "@/components/sections/AdvantageSection";
+import CTASection from "@/components/sections/CTASection";
+import Footer from "@/components/Footer";
+
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      <Header />
+      
       <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+        <HeroSection />
+        <CrisisSection />
+        <PitfallsSection />
+        <SolutionSection />
+        <MethodologySection />
+        <SuccessStoriesSection />
+        <AdvantageSection />
+        <CTASection />
       </main>
+      
+      <Footer />
     </div>
   );
 }
