@@ -1,10 +1,20 @@
-# Manus Task Audit
+# Manus Task Provenance & Audit
 
-This repository was reviewed during the Manus task-to-GitHub audit on **2026-05-18**. 
-The table below records Manus tasks mapped to this repository so the repo has current task provenance without changing application code.
+> This repository is part of the **Manus Task Archive** catalog. This file documents the
+> originating Manus task(s), the deliverable, and audit metadata. It is maintained as part
+> of an account-wide task review and GitHub synchronization.
 
-| Manus Project | Task Title | Task Updated (UTC) | Manus Task | Audit Rationale |
-|---|---|---:|---|---|
-| Building a BlueAlly AI Landing Page with Astro and Tailwind | Building a BlueAlly AI Landing Page with Astro and Tailwind | 2026-01-15 15:59:05 UTC | [Open task](https://manus.im/app/qew1P1uvMZVBSj4avNsGHK) | Explicit GitHub link in Manus messages. |
+## Originating Manus task(s)
+- **Designing a Futuristic AI Landing Page with Apple-Inspired Aesthetics** — Futuristic AI landing page with Apple-inspired minimalist aesthetics.
 
-This file is intentionally limited to task provenance and audit traceability.
+## Deliverable type
+Web application / website
+
+## Live deployment
+_Not publicly deployed; runs locally or within Manus._
+
+## Audit metadata
+- Audit date: 2026-06-30
+- Owner: red11scout
+- Catalog: Manus Task Archive (master index maintained in Google Drive)
+- Status: Repository verified present and synchronized as of the audit date.
